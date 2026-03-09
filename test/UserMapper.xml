@@ -1,0 +1,82 @@
+<!-- resources/mapper/UserMapper.xml -->
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.UserMapper">
+
+    <insert id="insert">
+        Insert into user(name,age,phone) valuse(#{name},#{age},#{phone})
+    </insert>
+
+    <insert id="insertBatch">
+        Insert into user(name,age,phone) valuse
+        <foreach collection="list" item="u" separator=";">
+            (#{u.name},#{u.age},#{u.phone})
+        </foreach>
+    </insert>
+
+    <select id="selectById">
+        Select * from user where id=#{id}
+    </select>
+
+    <select id="selectByUsernameLike">
+        Select * from user where name like concat('%',#{keyword},'%')
+        order By id
+    </select>
+
+    <select id="selectByIds">
+        Select * from user where id in
+        <foreach collection="list" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <update id="updatephoneById">
+        update user set phone=#{phone} where id=#{id}
+    </update>
+
+    <update id="updateById">
+        update user
+            <set>
+                <if test="username!=null"> username=#{username}</if>
+                <if test="age!=null"> age=#{age}</if>
+            </set>
+            where id=#{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from user where id=#{id}
+    </delete>
+<!--    注意批量删除也用in-->
+    <delete id="deleteByIds">
+        delete from user where id in
+            <foreach collection="ids" item="id" separator="," open="(" close=")">
+                #{id}
+            </foreach>
+    </delete>
+
+    <select id="selectByMulti">
+        select  * from user
+            <where>
+                <if test="username!=null">username=#{username}</if>
+                <if test="minAge!=null">username=#{minAge}</if>
+                <if test="maxAge!=null">username=#{maxAge}</if>
+            </where>
+
+    </select>
+
+    <update id="batchupdatePhone">
+
+        <foreach collection="list" item="u" separator=";">
+            update user set   phone=#{u.phone} where id=#{u.id}
+        </foreach>
+    </update>
+
+
+
+
+
+
+
+
+</mapper>
