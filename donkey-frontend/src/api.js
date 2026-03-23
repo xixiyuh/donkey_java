@@ -141,3 +141,17 @@ export function sendIngestEvent(eventData) {
         body: JSON.stringify(eventData),
     })
 }
+
+export function assistRuleDraft(payload) {
+    return request('/agent/rule-assist', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    })
+}
+
+export function explainAlert(payload) {
+    return request('/agent/alert-explain', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    })
+}

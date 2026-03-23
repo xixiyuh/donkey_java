@@ -47,6 +47,8 @@ public class DeviceController {
         resp.setTotalPages((int) p.getPages());
         resp.setNumber((int) p.getCurrent() - 1);
         resp.setSize((int) p.getSize());
+        resp.setFirst(p.getCurrent() == 1);
+        resp.setLast(p.getCurrent() >= p.getPages());
         return resp;
     }
 

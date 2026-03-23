@@ -5,7 +5,6 @@ export default function DeviceManager() {
     const [devices, setDevices] = useState(null)
     const [loading, setLoading] = useState(false)
     const [page, setPage] = useState(0)
-    const [keyword, setKeyword] = useState('')
     const [editing, setEditing] = useState(false)
     const [editingId, setEditingId] = useState(null)
     const [form, setForm] = useState({
@@ -18,13 +17,13 @@ export default function DeviceManager() {
 
     useEffect(() => {
         loadDevices()
-    }, [page, keyword])
+    }, [page])
 
     const loadDevices = async () => {
         setLoading(true)
         setError('')
         try {
-            const data = await fetchDevices(page, 20, keyword)
+            const data = await fetchDevices(page, 20)
             setDevices(data)
         } catch (e) {
             setError('加载设备列表失败：' + e.message)
@@ -113,25 +112,6 @@ export default function DeviceManager() {
             {message && <div className="success">{message}</div>}
 
             <div style={{ marginBottom: '16px' }}>
-                <div style={{ marginBottom: '12px' }}>
-                    <input
-                        type="text"
-                        placeholder="搜索设备..."
-                        value={keyword}
-                        onChange={(e) => {
-                            setKeyword(e.target.value)
-                            setPage(0)
-                        }}
-                        style={{
-                            padding: '10px 12px',
-                            border: '2px solid #e5e7eb',
-                            borderRadius: '6px',
-                            width: '100%',
-                            maxWidth: '300px',
-                        }}
-                    />
-                </div>
-
                 {!editing ? (
                     <div style={{ marginBottom: '16px' }}>
                         <h4 style={{ marginTop: 0 }}>新建设备</h4>
@@ -273,8 +253,12 @@ export default function DeviceManager() {
                     <div className="pagination">
                         <button
                             disabled={devices.first}
-                            onClick={() => setPage(devices.number - 1)}
+                            onClick={() => !devices.first && setPage(devices.number - 1)}
                             className={devices.first ? '' : 'primary'}
+                            style={{
+                                cursor: devices.first ? 'not-allowed' : 'pointer',
+                                opacity: devices.first ? 0.5 : 1
+                            }}
                         >
                             ← 上一页
                         </button>
@@ -288,8 +272,12 @@ export default function DeviceManager() {
                         </span>
                         <button
                             disabled={devices.last}
-                            onClick={() => setPage(devices.number + 1)}
+                            onClick={() => !devices.last && setPage(devices.number + 1)}
                             className={devices.last ? '' : 'primary'}
+                            style={{
+                                cursor: devices.last ? 'not-allowed' : 'pointer',
+                                opacity: devices.last ? 0.5 : 1
+                            }}
                         >
                             下一页 →
                         </button>

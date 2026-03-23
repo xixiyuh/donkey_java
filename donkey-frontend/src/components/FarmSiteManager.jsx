@@ -6,7 +6,6 @@ export default function FarmSiteManager() {
     const [sites, setSites] = useState(null)
     const [loading, setLoading] = useState(false)
     const [page, setPage] = useState(0)
-    const [keyword, setKeyword] = useState('')
     const [editing, setEditing] = useState(false)
     const [editingId, setEditingId] = useState(null)
     const [form, setForm] = useState({
@@ -20,13 +19,13 @@ export default function FarmSiteManager() {
 
     useEffect(() => {
         loadSites()
-    }, [page, keyword])
+    }, [page])
 
     const loadSites = async () => {
         setLoading(true)
         setError('')
         try {
-            const data = await fetchFarmSites(page, 20, keyword)
+            const data = await fetchFarmSites(page, 20)
             setSites(data)
         } catch (e) {
             setError('加载场地列表失败：' + e.message)
@@ -118,25 +117,6 @@ export default function FarmSiteManager() {
             {message && <div className="success">{message}</div>}
 
             <div style={{ marginBottom: '16px' }}>
-                <div style={{ marginBottom: '12px' }}>
-                    <input
-                        type="text"
-                        placeholder="搜索场地..."
-                        value={keyword}
-                        onChange={(e) => {
-                            setKeyword(e.target.value)
-                            setPage(0)
-                        }}
-                        style={{
-                            padding: '10px 12px',
-                            border: '2px solid #e5e7eb',
-                            borderRadius: '6px',
-                            width: '100%',
-                            maxWidth: '300px',
-                        }}
-                    />
-                </div>
-
                 {!editing ? (
                     <div style={{ marginBottom: '16px' }}>
                         <h4 style={{ marginTop: 0 }}>新建场地</h4>
@@ -297,8 +277,12 @@ export default function FarmSiteManager() {
                     <div className="pagination">
                         <button
                             disabled={sites.first}
-                            onClick={() => setPage(sites.number - 1)}
+                            onClick={() => !sites.first && setPage(sites.number - 1)}
                             className={sites.first ? '' : 'primary'}
+                            style={{
+                                cursor: sites.first ? 'not-allowed' : 'pointer',
+                                opacity: sites.first ? 0.5 : 1
+                            }}
                         >
                             ← 上一页
                         </button>
@@ -312,8 +296,12 @@ export default function FarmSiteManager() {
                         </span>
                         <button
                             disabled={sites.last}
-                            onClick={() => setPage(sites.number + 1)}
+                            onClick={() => !sites.last && setPage(sites.number + 1)}
                             className={sites.last ? '' : 'primary'}
+                            style={{
+                                cursor: sites.last ? 'not-allowed' : 'pointer',
+                                opacity: sites.last ? 0.5 : 1
+                            }}
                         >
                             下一页 →
                         </button>

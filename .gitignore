@@ -1,0 +1,40 @@
+# ===== IDE 配置 =====
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# ===== Java / Maven =====
+target/
+build/
+*.class
+*.jar
+*.war
+*.ear
+logs/
+*.log
+
+# ===== 前端目录 =====
+donkey-frontend/node_modules/
+donkey-frontend/dist/
+frontend/node_modules/
+frontend/dist/
+package-lock.json
+frontend/package-lock.json
+donkey-frontend/package-lock.json
+
+# ===== 上传与临时文件 =====
+donkey-uploads/
+tmp/
+temp/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+
+# ===== 环境变量 =====
+.env
+.env.*
+!.env.example
+EOF
